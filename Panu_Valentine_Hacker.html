@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>panu_access.exe</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    overflow: hidden;
+    font-family: "Courier New", monospace;
+    color: #00ff88;
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+#terminal {
+    position: relative;
+    z-index: 2;
+    padding: 40px;
+    white-space: pre-line;
+    font-size: 18px;
+}
+
+button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: transparent;
+    border: 1px solid #00ff88;
+    color: #00ff88;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #00ff88;
+    color: black;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div id="terminal"></div>
+<button onclick="reveal()">EXECUTE FINAL COMMAND</button>
+
+<audio id="bgMusic" autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+<script>
+// MATRIX EFFECT
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+canvas.height = window.innerHeight;
+canvas.width = window.innerWidth;
+
+const letters = "01PANU❤️";
+const fontSize = 14;
+const columns = canvas.width / fontSize;
+const drops = [];
+
+for (let x = 0; x < columns; x++)
+    drops[x] = 1;
+
+function draw() {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#00ff88";
+    ctx.font = fontSize + "px monospace";
+
+    for (let i = 0; i < drops.length; i++) {
+        const text = letters[Math.floor(Math.random() * letters.length)];
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975)
+            drops[i] = 0;
+
+        drops[i]++;
+    }
+}
+
+setInterval(draw, 33);
+
+// TYPEWRITER EFFECT
+const text = `
+Booting loveOS v2.0...
+Scanning heart...
+Target detected: PANU ❤️
+
+Decrypting feelings...
+Installing butterflies...
+System alert: You are my favorite human.
+
+`;
+
+let i = 0;
+const speed = 50;
+const terminal = document.getElementById("terminal");
+
+function typeWriter() {
+    if (i < text.length) {
+        terminal.innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, speed);
+    }
+}
+
+typeWriter();
+
+// FINAL REVEAL
+function reveal() {
+    document.body.innerHTML = `
+    <div style="color:#00ff88;text-align:center;margin-top:150px;font-family:Courier New,monospace;">
+        <h1>FINAL EXECUTION COMPLETE 💚</h1>
+        <h2>Panu, will you be my Valentine? ❤️</h2>
+        <button onclick="alert('Access Granted 💖 I love you!')">
+        ACCEPT 💕
+        </button>
+    </div>
+    `;
+}
+</script>
+
+</body>
+</html>
